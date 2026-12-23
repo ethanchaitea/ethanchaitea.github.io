@@ -427,6 +427,26 @@ body:has(dialog[open]) { overflow: hidden; }
     .header-navigation ul { gap: 16px; }
 }
 
+.catalog-plot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 12px;
+    border: 1px solid var(--g-200);
+}
+
+.catalog-plot figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--g-200);
+    font: 400 10px/1.4 var(--font-main);
+}
+.catalog-plot figcaption span:last-child { white-space: nowrap; }
+.catalog-plot img { display: block; width: 100%; height: auto; }
+
 /* contact.html */
 .contact {
     display: grid;
