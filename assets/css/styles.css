@@ -275,6 +275,16 @@ a { text-decoration: none; color: inherit; }
 
 #catalog > .underline { display: inline-block; margin-top: 16px; }
 
+/* me.html */
+
+.contribution-calendar {
+    margin: 20px 0 16px;
+    overflow-x: auto;
+    border: 1px solid var(--g-200);
+    padding: 16px;
+}
+.contribution-calendar object { display: block; aspect-ratio: 840 / 138; pointer-events: none; width: 100%; min-width: 670px; height: auto; }
+
 /* contact.html */
 .contact {
     display: grid;
