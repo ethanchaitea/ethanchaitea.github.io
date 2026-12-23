@@ -117,11 +117,6 @@ a { text-decoration: none; color: inherit; }
 .footer-link img[src*="github.svg"] { opacity: .357; }
 .footer-link:hover img, .footer-link:focus-visible img { opacity: 1; }
 
-@media (max-width: 720px) {
-    .header, .footer { padding: 20px 16px; flex-wrap: wrap; gap: 12px; }
-    .header-navigation ul { gap: 16px; }
-}
-
 /* Sitewide Content */
 .selected, .underline:hover {
     text-decoration: underline; text-underline-offset: 4px;
@@ -198,6 +193,7 @@ a { text-decoration: none; color: inherit; }
     padding-block: 32px 48px;
 }
 
+
 @media (prefers-reduced-motion: reduce) {
     .home .scroll, .home .hero-tagline::after { animation: none; }
 }
@@ -206,7 +202,6 @@ a { text-decoration: none; color: inherit; }
 }
 :focus-visible { outline: 2px solid var(--b); outline-offset: 4px; }
 .mini, .catalog-entry { scroll-margin-top: 24px; }
-
 .catalog-gallery p, .catalog-entry p, dialog p { line-height: 1.65; max-width: 64ch; }
 .about-page .mini-heading, .catalog-page .mini-heading, .contact-page .mini-heading,
 .home .mini > .mini-heading { font-family: var(--font-mono); }
@@ -310,6 +305,7 @@ a { text-decoration: none; color: inherit; }
 }
 .catalog-gallery .catalog-art { opacity: .78; }
 .catalog-gallery a:hover .catalog-art { opacity: 1; }
+.catalog-gallery a:hover { background: var(--g-100); }
 .catalog-gallery a:active { background: var(--g-100); }
 .catalog-gallery p { margin: 0 16px 16px; }
 .catalog-gallery-controls { display: none; }
@@ -376,11 +372,30 @@ body:has(dialog[open]) { overflow: hidden; }
     background: transparent;
 }
 .catalog-panel .click:hover { text-decoration: underline; text-underline-offset: 4px; }
-.catalog-gallery a:hover { background: var(--g-100); }
 @media (prefers-reduced-motion: reduce) {
     .catalog-gallery a, .catalog-gallery-controls button, .catalog-panel button { transition: none; }
 }
 
+/* me.html */
+
+.contribution-calendar {
+    margin: 20px 0 16px;
+    overflow-x: auto;
+    border: 1px solid var(--g-200);
+    padding: 16px;
+}
+.contribution-calendar object { display: block; aspect-ratio: 840 / 138; pointer-events: none; width: 100%; min-width: 670px; height: auto; }
+
+/* catalog.html */
+
+.catalog-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 32px;
+}
+
+.catalog-entry { border-top: 1px solid var(--g-200); padding: 36px 0; }
+.catalog-entry h2 { font-size: 16px; margin-bottom: 6px; }
 .catalog-stack { margin-top: 20px; }
 .catalog-tiles {
     display: flex;
@@ -402,16 +417,15 @@ body:has(dialog[open]) { overflow: hidden; }
     background: var(--g-200);
     color: var(--b);
 }
-
-/* me.html */
-
-.contribution-calendar {
-    margin: 20px 0 16px;
-    overflow-x: auto;
-    border: 1px solid var(--g-200);
-    padding: 16px;
+.catalog-entry .catalog-stack { border-top: 1px solid var(--g-100); padding-top: 18px; }
+.catalog-entry p { margin: 12px 0; }
+.catalog-entry small { font: 10px var(--font-main); color: var(--g-300); }
+.catalog-entry a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 720px) {
+    .catalog-entry { grid-template-columns: 1fr; gap: 20px; }
+    .header, .footer { padding: 20px 16px; flex-wrap: wrap; gap: 12px; }
+    .header-navigation ul { gap: 16px; }
 }
-.contribution-calendar object { display: block; aspect-ratio: 840 / 138; pointer-events: none; width: 100%; min-width: 670px; height: auto; }
 
 /* contact.html */
 .contact {
