@@ -473,6 +473,37 @@ body:has(dialog[open]) { overflow: hidden; }
 .direct-email { align-self: center; }
 .email-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 #email { font-size: 16px; font-weight: 600; }
+#copy-email {
+    position: relative;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    color: var(--b);
+    cursor: pointer;
+}
+#copy-email svg { display: block; }
+#copy-email .check-mark, #copy-email.copied .copy-mark { display: none; }
+#copy-email.copied .check-mark { display: inline; }
+.copy-control { position: relative; }
+#copy-feedback {
+    position: absolute;
+    bottom: calc(100% + 3px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    font: 10px var(--font-main);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #copy-feedback:not(:empty) { animation: copy-fade 2s ease-in-out both; }
+}
+#copy-feedback:not(:empty) {
+    padding: 5px 8px;
+    background: var(--b);
+    color: var(--w);
+    border-radius: 3px;
+}
 .catalog-gallery a:hover { background: var(--g-100); }
 @media (max-width: 720px) {
     .contact-intro { grid-template-columns: 1fr; gap: 28px; }
@@ -549,6 +580,11 @@ body:has(dialog[open]) { overflow: hidden; }
     50% {
         transform: translateY(-8px);
     }
+}
+
+@keyframes copy-fade {
+    0%, 100% { opacity: 0; }
+    9%, 88% { opacity: 1; }
 }
 
 @keyframes glow {

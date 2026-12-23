@@ -42,10 +42,22 @@
                     <h2 class="mini-heading">Email</h2>
                     <div class="email-line">
                         <a id="email" class="underline" href="mailto:ethanc0301@gmail.com">ethanc0301@gmail.com</a>
+                        <span class="copy-control">
+                            <button id="copy-email" type="button" aria-label="Copy email address" hidden>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <g class="copy-mark">
+                                        <rect x="7" y="7" width="10" height="11" rx="1.5"/>
+                                        <path d="M4 13H3.5A1.5 1.5 0 0 1 2 11.5v-8A1.5 1.5 0 0 1 3.5 2h7A1.5 1.5 0 0 1 12 3.5V4"/>
+                                    </g>
+                                    <path class="check-mark" d="M3 10.5 8 15 17 5"/>
+                                </svg>
+                            </button>
+                            <span id="copy-feedback" role="status"></span>
+                        </span>
                     </div>
                     <p class="text">I’d love to hear what you’re building or answer a question about <a class="underline" href="catalog.html"><strong>my work</strong> ↗</a>.</p>
                     <div class="availability">
-                        <h2 class="mini-heading">San Diego, CA</h2>
+                        <h2 class="mini-heading">San Diego, CA · <span id="local-time">Pacific time</span></h2>
                         <p class="contact-status"><span class="contact-status-dot" aria-hidden="true"></span>Looking for software engineering roles in 2027.</p>
                         <p class="text">I’m studying computer science at UC San Diego. If you’re hiring, send me a link to the role and a little about your team.</p>
                     </div>
