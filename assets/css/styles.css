@@ -119,12 +119,15 @@ a { text-decoration: none; color: inherit; }
 }
 
 .heading {
-    /* Flex and Grid */
-    margin: 16px 0;
-
-    /* Font and Color */
-    font: 400 40px var(--font-mono);
-    /* letter-spacing: -2px; */
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 24px 0;
+}
+.heading span {
+    font: 400 10px var(--font-mono);
+    letter-spacing: 1px;
+    color: var(--g-300);
 }
 
 .tag {
@@ -151,6 +154,7 @@ a { text-decoration: none; color: inherit; }
 
     /* Font and Color */
     color: var(--b);
+    background-color: var(--w);
     border: 1px solid var(--b);
     transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -159,6 +163,13 @@ a { text-decoration: none; color: inherit; }
     background-color: var(--b);
     color: var(--w);
 }
+
+.mini {
+    border-top: 1px solid var(--g-200);
+    padding-block: 32px 48px;
+}
+
+:focus-visible { outline: 2px solid var(--b); outline-offset: 4px; }
 
 /* index.html */
 .hero {
@@ -191,7 +202,7 @@ a { text-decoration: none; color: inherit; }
     background-color: var(--g-300);
 }
 
-.hero-title {
+.hero-title, .heading {
     font: 500 50px var(--font-main);
     letter-spacing: -2px;
 }
@@ -202,7 +213,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .scroll {
-    /* Flex and Grind */
+    /* Flex and Grid */
     display: inline-block;
     position: absolute;
     bottom: 32px;
