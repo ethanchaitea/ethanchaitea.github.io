@@ -1,0 +1,64 @@
+name: Refresh activity and publish portfolio
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    permissions:
+      contents: write
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: ${{ github.event_name == 'schedule' }}
+      - run: python3 scripts/update-contributions.py
+        env:
+          TZ: America/Los_Angeles
+      - name: Save daily charts and captions
+        if: github.event_name == 'schedule'
+        run: |
+          git add -- catalog.html assets/charts/contributions.svg assets/charts/*-activity.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh activity charts"
+          git push origin HEAD:main
+      - name: Archive public files for Pages
+        run: tar -cf "$RUNNER_TEMP/artifact.tar" index.html me.html catalog.html contact.html CNAME assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
