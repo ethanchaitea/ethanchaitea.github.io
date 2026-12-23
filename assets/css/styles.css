@@ -207,6 +207,7 @@ a { text-decoration: none; color: inherit; }
 :focus-visible { outline: 2px solid var(--b); outline-offset: 4px; }
 .mini, .catalog-entry { scroll-margin-top: 24px; }
 
+.catalog-gallery p, .catalog-entry p, dialog p { line-height: 1.65; max-width: 64ch; }
 .about-page .mini-heading, .catalog-page .mini-heading, .contact-page .mini-heading,
 .home .mini > .mini-heading { font-family: var(--font-mono); }
 
@@ -274,6 +275,55 @@ a { text-decoration: none; color: inherit; }
 }
 
 #catalog > .underline { display: inline-block; margin-top: 16px; }
+/* Featured projects */
+.catalog-gallery {
+    display: flex;
+    margin-top: 24px;
+    border: 1px solid var(--g-200);
+    gap: 1px;
+    background: var(--g-200);
+}
+.catalog-gallery a, .contact-options a { transition: background-color 250ms ease; }
+.catalog-gallery a {
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--w);
+}
+.catalog-gallery a:focus-visible { outline-offset: -3px; }
+.catalog-art { display: block; width: 100%; height: auto; background: var(--g-100); }
+.catalog-caption { font-weight: 600; }
+.catalog-gallery .catalog-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 16px 16px 6px;
+}
+.catalog-gallery .catalog-caption::after {
+    content: '';
+    flex: none;
+    width: .75em;
+    width: 1cap;
+    aspect-ratio: 1;
+    background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+                linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+.catalog-gallery .catalog-art { opacity: .78; }
+.catalog-gallery a:hover .catalog-art { opacity: 1; }
+.catalog-gallery a:active { background: var(--g-100); }
+.catalog-gallery p { margin: 0 16px 16px; }
+@media (max-width: 720px) {
+    .catalog-gallery {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+    .catalog-gallery a { flex: 0 0 100%; scroll-snap-align: start; }
+}
+.catalog-gallery a:hover { background: var(--g-100); }
+@media (prefers-reduced-motion: reduce) {
+    .catalog-gallery a { transition: none; }
+}
 
 /* me.html */
 
