@@ -127,7 +127,7 @@ a { text-decoration: none; color: inherit; }
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.hero-cta .click:hover, #contact-send:hover {
+.hero-cta .click:hover, .contact-form .click:hover {
     background-color: var(--b);
     color: var(--w);
 }
@@ -406,9 +406,9 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* contact.html */
 
-.contact-intro p { line-height: 1.65; max-width: 52ch; }
-.contact-intro h2, .elsewhere h2 { margin-bottom: 20px; }
-.contact-intro {
+.mini-email p { line-height: 1.65; max-width: 52ch; }
+.mini-email h2, .mini-elsewhere h2 { margin-bottom: 20px; }
+.mini-email {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) 48px minmax(0, 1fr);
     gap: 0;
@@ -485,7 +485,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 720px) {
     .contact-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .contact-options a { padding: 16px 10px; gap: 6px; }
-    .contact-intro { grid-template-columns: 1fr; gap: 28px; }
+    .mini-email { grid-template-columns: 1fr; gap: 28px; }
     .contact-divider { flex-direction: row; }
     .contact-divider::before, .contact-divider::after { height: 1px; width: auto; }
 }
@@ -534,9 +534,9 @@ body:has(dialog[open]) { overflow: hidden; }
     animation: glow 3s infinite;
 }
 
-.contact-field, #contact-send { appearance: none; border-radius: 0; }
+.contact-field, .contact-form .click { appearance: none; border-radius: 0; }
 .contact-field { background-color: var(--w); outline: none; }
-#contact-send { font: inherit; cursor: pointer; }
+.contact-form .click { font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
     .contact-status-dot { animation: none; }
     .contact-field::placeholder, .click { transition: none; }

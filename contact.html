@@ -26,20 +26,19 @@
         </header>
         <main>
             <h1 class="heading">Contact</h1>
-            <section class="mini contact-intro">
+            <div class="mini mini-email">
                 <form class="contact-form" action="mailto:ethanc0301@gmail.com" method="post" enctype="text/plain">
-                    <h2 class="mini-heading">Start an email</h2>
+                    <h2 class="mini-heading">Email</h2>
                     <input class="contact-field" name="name" aria-label="Name" autocomplete="name" placeholder="Enter your name" required>
                     <input class="contact-field" type="email" name="email" aria-label="Email" autocomplete="email" placeholder="Enter your email" required>
                     <textarea class="contact-field contact-message" name="message" aria-label="Message" placeholder="Enter your message" required></textarea>
                     <div class="send-row">
-                        <button class="click" id="contact-send" type="submit" aria-describedby="send-hint">Send</button>
-                        <span id="send-hint">Opens a draft in your email app.</span>
+                        <button class="click" type="submit" aria-describedby="send-hint">Send</button>
+                        <span id="send-hint">Draft and send in your email app.</span>
                     </div>
                 </form>
                 <span class="contact-divider">OR</span>
                 <div class="direct-email">
-                    <h2 class="mini-heading">Email</h2>
                     <div class="email-line">
                         <a id="email" class="underline" href="mailto:ethanc0301@gmail.com">ethanc0301@gmail.com</a>
                         <span class="copy-control">
@@ -62,8 +61,8 @@
                         <p class="text">I’m studying computer science at UC San Diego. If you’re hiring, send me a link to the role and a little about your team.</p>
                     </div>
                 </div>
-            </section>
-            <section class="mini elsewhere">
+            </div>
+            <div class="mini mini-elsewhere">
                 <h2 class="mini-heading">Elsewhere</h2>
                 <div class="contact-options">
                     <a href="https://github.com/ethanchaitea"><img src="assets/icons/github.svg" width="16" height="16" alt=""><span>GitHub</span><small>ethanchaitea</small></a>
@@ -71,7 +70,7 @@
                     <a href="https://instagram.com/ethan.chai.tea"><img src="assets/icons/instagram.svg" width="16" height="16" alt=""><span>Instagram</span><small>ethan.chai.tea</small></a>
                     <a href="https://beliapp.co/profile/ethanchaitea"><img src="assets/icons/beli.svg" width="16" height="16" alt=""><span>Beli</span><small>ethanchaitea</small></a>
                 </div>
-            </section>
+            </div>
         </main>
         <footer class="footer">
             <nav class="footer-navigation" aria-label="Social profiles">
