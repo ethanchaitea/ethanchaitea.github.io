@@ -201,7 +201,11 @@ a { text-decoration: none; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
     .home .scroll, .home .hero-tagline::after { animation: none; }
 }
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
 :focus-visible { outline: 2px solid var(--b); outline-offset: 4px; }
+.mini, .catalog-entry { scroll-margin-top: 24px; }
 
 /* index.html */
 .hero {
