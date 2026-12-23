@@ -322,7 +322,71 @@ a { text-decoration: none; color: inherit; }
 }
 .catalog-gallery a:hover { background: var(--g-100); }
 @media (prefers-reduced-motion: reduce) {
-    .catalog-gallery a { transition: none; }
+    .catalog-gallery a, .catalog-panel button { transition: none; }
+}
+
+dialog {
+    margin: auto;
+    width: min(440px, 92vw);
+    border: 0;
+    border-radius: 0;
+    color: var(--b);
+}
+dialog::backdrop { background: color-mix(in srgb, var(--b) 35%, transparent); }
+body:has(dialog[open]) { overflow: hidden; }
+.catalog-panel { padding: 0 24px 16px; }
+.catalog-panel .catalog-art { width: calc(100% + 48px); margin-inline: -24px; }
+.catalog-panel .catalog-caption { font-size: 16px; margin: 20px 0 8px; }
+.catalog-panel p { margin-bottom: 12px; }
+.catalog-panel button, .catalog-gallery-controls button {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--b);
+    cursor: pointer;
+    transition: background-color 240ms ease;
+}
+.catalog-panel button {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 36px;
+    height: 36px;
+}
+.catalog-panel button:hover, .catalog-gallery-controls button:enabled:hover {
+    background: var(--g-200);
+}
+.catalog-panel .click {
+    min-width: 0;
+    margin: 0;
+    padding: 10px 0;
+    border: 0;
+    font-weight: 600;
+    color: var(--b);
+    background: transparent;
+}
+.catalog-panel .click:hover { text-decoration: underline; text-underline-offset: 4px; }
+.catalog-stack { margin-top: 20px; }
+.catalog-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 12px;
+    list-style: none;
+}
+.catalog-tiles li {
+    padding: 4px 6px;
+    background: var(--g-100);
+    border: 1px solid var(--g-200);
+    border-radius: 4px;
+    color: var(--g-300);
+    transition: box-shadow 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.catalog-tiles li:hover {
+    box-shadow: 0 0 0 1px var(--g-200);
+    background: var(--g-200);
+    color: var(--b);
 }
 
 /* me.html */
