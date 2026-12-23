@@ -9,6 +9,7 @@
         <link rel="preconnect" href="https://rsms.me/">
         <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
         <link rel="stylesheet" href="assets/css/styles.css">
+        <script src="assets/js/contact.js" defer></script>
     </head>
     <body class="subpage contact-page">
         <canvas class="dots" aria-hidden="true"></canvas>
@@ -25,33 +26,31 @@
         </header>
         <main>
             <h1 class="heading"><span aria-hidden="true">03 /</span>Contact</h1>
-            <h2 class="text">If you have an interesting idea or a vacant role you think I'd fit, let's talk!</h2>
-            <div class="contact">
-                <form class="contact-form">
-                    <input class="contact-field" placeholder="Enter your name" required>
-                    <input class="contact-field" type="email" placeholder="Enter your email" required>
-                    <textarea class="contact-field contact-message" placeholder="Enter your message" required></textarea>
-                    <a class="click" id="contact-send">Send!</a>
+            <section class="mini contact-intro">
+                <form class="contact-form" action="mailto:ethanc0301@gmail.com" method="post" enctype="text/plain">
+                    <h2 class="mini-heading">Start an email</h2>
+                    <input class="contact-field" name="name" aria-label="Name" autocomplete="name" placeholder="Enter your name" required>
+                    <input class="contact-field" type="email" name="email" aria-label="Email" autocomplete="email" placeholder="Enter your email" required>
+                    <textarea class="contact-field contact-message" name="message" aria-label="Message" placeholder="Enter your message" required></textarea>
+                    <div class="send-row">
+                        <button class="click" id="contact-send" type="submit" aria-describedby="send-hint">Send</button>
+                        <span id="send-hint">Opens a draft in your email app.</span>
+                    </div>
                 </form>
-                <ul class="contact-info">
-                    <li>
-                        <h3 class="tag">Email</h3>
-                        <a href="mailto:ethanc0301@gmail.com" class="underline">ethanc0301@gmail.com</a>
-                    </li>
-                    <li>
-                        <h3 class="tag">Location</h3>
-                        <span></span>
-                        <p>San Diego, CA</p>
-                    </li>
-                    <li>
-                        <h3 class="tag">Status</h3>
-                        <div class="contact-status">
-                            <span class="contact-status-dot"></span>
-                            <p>Seeking SWE and technical roles for SS27.</p>
-                        </div>
-                    </li>
-                </ul>
-            </div>
+                <span class="contact-divider">OR</span>
+                <div class="direct-email">
+                    <h2 class="mini-heading">Email</h2>
+                    <div class="email-line">
+                        <a id="email" class="underline" href="mailto:ethanc0301@gmail.com">ethanc0301@gmail.com</a>
+                    </div>
+                    <p class="text">I’d love to hear what you’re building or answer a question about <a class="underline" href="catalog.html"><strong>my work</strong> ↗</a>.</p>
+                    <div class="availability">
+                        <h2 class="mini-heading">San Diego, CA</h2>
+                        <p class="contact-status"><span class="contact-status-dot" aria-hidden="true"></span>Looking for software engineering roles in 2027.</p>
+                        <p class="text">I’m studying computer science at UC San Diego. If you’re hiring, send me a link to the role and a little about your team.</p>
+                    </div>
+                </div>
+            </section>
         </main>
         <footer class="footer">
             <nav class="footer-navigation" aria-label="Social profiles">
