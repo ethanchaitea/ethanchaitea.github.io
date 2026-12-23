@@ -121,18 +121,7 @@ a { text-decoration: none; color: inherit; }
     text-decoration: underline; text-underline-offset: 4px;
 }
 
-.heading {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    margin: 24px 0;
-}
-.heading span {
-    font: 400 10px var(--font-mono);
-    letter-spacing: 1px;
-    color: var(--g-300);
-}
-
+.heading { margin: 24px 0; }
 .tag {
     /* Flex and Grid */
     margin: 4px 0;
