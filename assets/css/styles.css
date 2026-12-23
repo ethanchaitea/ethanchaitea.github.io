@@ -270,39 +270,7 @@ a { text-decoration: none; color: inherit; }
     color: var(--g-300);
 }
 
-.catalog-tiles {
-    padding: 0 0 16px 0;
-}
-
-.catalog-tiles ul {
-    /* Flex and Grid */
-    display: flex;
-    padding: 4px 0;
-    gap: 8px;
-
-    /* Font and Color */
-    list-style: none;
-}
-
-/* catalog.html */
-.catalog-tile {
-    /* Flex and Grid */
-    padding: 4px 6px;
-    
-    /* Font and Color */
-    background-color: var(--g-100);
-    color: var(--g-300);
-    border: 1px solid var(--g-200);
-    border-radius: 4px;
-    box-shadow: 0 0 0 0 var(--g-200);
-    transition: box-shadow 0.1s ease, background-color 0.15s ease, color 0.15s ease;
-}
-
-.catalog-tile:hover, .catalog-tile.selected {
-    box-shadow: 0 0 0 1px var(--g-200);
-    background-color: var(--g-200);
-    color: var(--b);
-}
+#catalog > .underline { display: inline-block; margin-top: 16px; }
 
 /* contact.html */
 .contact {
