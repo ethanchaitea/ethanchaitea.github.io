@@ -2,11 +2,11 @@ const preview = document.querySelector('#preview');
 
 // The gallery links still open the matching catalog entries without dialog support.
 if (preview && typeof preview.showModal === 'function') {
-    for (const link of document.querySelectorAll('.catalog-gallery a')) {
+    for (const link of document.querySelectorAll('.gallery a')) {
         link.addEventListener('click', event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             preview.querySelector('img').src = link.querySelector('img').src;
-            preview.querySelector('h2').textContent = link.querySelector('.catalog-caption').textContent;
+            preview.querySelector('h2').textContent = link.querySelector('.gallery-title').textContent;
             preview.querySelector('p').textContent = link.dataset.detail;
             preview.querySelector('h3').textContent = link.dataset.stackLabel;
             const tiles = link.dataset.stack.split(', ').map(tool => {
@@ -26,8 +26,8 @@ if (preview && typeof preview.showModal === 'function') {
     window.addEventListener('pagehide', () => preview.close());
 }
 
-const gallery = document.querySelector('.catalog-gallery');
-const controls = document.querySelector('.catalog-gallery-controls');
+const gallery = document.querySelector('.gallery');
+const controls = document.querySelector('.gallery-controls');
 const [previous, next] = controls.querySelectorAll('button');
 const cards = gallery.children;
 const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
