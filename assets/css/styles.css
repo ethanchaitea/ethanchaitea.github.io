@@ -198,6 +198,9 @@ a { text-decoration: none; color: inherit; }
     padding-block: 32px 48px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .home .scroll, .home .hero-tagline::after { animation: none; }
+}
 :focus-visible { outline: 2px solid var(--b); outline-offset: 4px; }
 
 /* index.html */
@@ -205,7 +208,6 @@ a { text-decoration: none; color: inherit; }
     display: flex;
     flex-direction: column;
     justify-content: center;
-    /* align-items: center; */
     min-height: calc(100dvh - 64px);
 }
 
