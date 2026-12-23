@@ -1,4 +1,27 @@
-@import url('/fonts/fonts.css');
+/* Editorial New */
+@font-face {
+    font-family: 'Editorial New';
+    src: url('../fonts/editorial-new/EditorialNew-Italic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Editorial New';
+    src: url('../fonts/editorial-new/EditorialNew-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Geist Mono';
+    src: url('../fonts/geist-mono/GeistMono-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
 
 :root {
     /* Colors */
