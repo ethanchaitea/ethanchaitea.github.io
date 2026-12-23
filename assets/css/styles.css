@@ -95,7 +95,7 @@ a { text-decoration: none; color: inherit; }
 
 /* Navigation and local social icons */
 .header-navigation [aria-current] { text-decoration: underline; text-underline-offset: 4px; }
-.footer-link { display: grid; place-items: center; width: 24px; height: 24px; }
+.footer-link { display: grid; place-items: center; }
 /* Tint the local marks to match the original #999 icons on the #eee footer. */
 .footer-link img { opacity: .385; }
 .footer-link img[src*="github.svg"] { opacity: .357; }
@@ -217,8 +217,12 @@ a { text-decoration: none; color: inherit; }
     color: var(--g-300);
 }
 
-#catalog > .underline { display: inline-block; margin-top: 16px; }
 /* Featured projects */
+.mini-catalog > .underline {
+    display: inline-block;
+    margin-top: 16px;
+}
+
 .gallery {
     display: flex;
     margin-top: 24px;
@@ -296,6 +300,14 @@ body:has(dialog[open]) { overflow: hidden; }
 .catalog-dialog { padding: 0 24px 16px; }
 .catalog-dialog .gallery-art { width: calc(100% + 48px); margin-inline: -24px; }
 .catalog-dialog .gallery-title { font-size: 16px; margin: 20px 0 8px; }
+.catalog-dialog .catalog-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 16px;
+}
+.catalog-dialog .catalog-tiles { margin: 0; }
+.catalog-dialog .underline { justify-self: end; white-space: nowrap; }
 .catalog-dialog p { margin-bottom: 12px; }
 .catalog-dialog button, .gallery-controls button {
     appearance: none;
@@ -309,17 +321,21 @@ body:has(dialog[open]) { overflow: hidden; }
     position: absolute;
     right: 10px;
     top: 10px;
+}
+
+.catalog-dialog button, .footer-link {
     width: 36px;
     height: 36px;
+    border-radius: 50%;
 }
-.catalog-dialog .click {
-    min-width: 0;
-    margin: 0;
-    padding: 10px 0;
-    border: 0;
-    font-weight: 600;
-    color: var(--b);
-    background: transparent;
+
+.catalog-dialog:focus { outline: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog[open] { animation: preview-in 180ms ease-out; }
+    dialog[open]::backdrop { animation: backdrop-fade 180ms ease-out; }
+    dialog.closing { animation: preview-out 130ms ease-in forwards; }
+    dialog.closing::backdrop { animation: backdrop-fade 130ms ease-in reverse forwards; }
 }
 
 /* me.html */
@@ -532,19 +548,32 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    button:not(.click), .catalog-dialog .click, .footer-link,
+    button:not(.click), .footer-link,
     .catalog-tiles li, .contact-options a, .gallery a::before {
         transition: background-color 250ms ease;
     }
 }
 
-button:not(.click):enabled:hover, .catalog-dialog .click:hover,
+button:not(.click):enabled:hover,
 .footer-link:hover, .catalog-tiles li:hover, .contact-options a:hover,
 .gallery a:is(:hover, :focus-visible, :active)::before {
     background-color: var(--hover-background, var(--g-100));
 }
 
 /* Animations */
+@keyframes preview-in {
+    from { opacity: 0; transform: translateY(5px) scale(.99); }
+}
+
+@keyframes preview-out {
+    to { opacity: 0; transform: translateY(4px) scale(.99); }
+}
+
+@keyframes backdrop-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 @keyframes blink {
     0%, 100% {
         opacity: 1;

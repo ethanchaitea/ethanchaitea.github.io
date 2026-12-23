@@ -45,45 +45,44 @@
                 </p>
                 <a href="me.html" class="underline"><strong>Learn more</strong> ↗</a>
             </div>
-            <section id="catalog" class="mini">
+            <div class="mini mini-catalog">
                 <h2 class="mini-heading">02 &nbsp;/&nbsp; Catalog</h2>
                 <div class="gallery">
-                    <a href="catalog.html#launcher" aria-haspopup="dialog" data-stack-label="Planned stack" data-stack="Tauri, Rust" data-detail="The game launcher was the part of Razer Cortex I wanted to keep. I’m planning a lighter version that lives in the Windows system tray, without the extra bloat.">
+                    <a href="catalog.html#launcher" aria-haspopup="dialog" data-stack="Tauri, Rust" data-detail="Unifies your games from Steam, Riot, EA, and more in a lightweight launcher in the system tray. Razer Cortex's convenience, without loads of annoying ads.">
                         <img src="assets/projects/launcher.svg" class="gallery-art" width="360" height="200" alt="">
                         <span class="gallery-title">Windows Game Launcher</span>
                         <p>Unifies games from every launcher, all in the tray.</p>
                     </a>
-                    <a href="catalog.html#internship-hub" aria-haspopup="dialog" data-stack-label="Current stack" data-stack="TypeScript, Node.js, Zod, Vitest" data-detail="By the time I hear back about an internship, the posting might be gone. I’m building Intern Universe so I can look back at the role, my notes and the exact résumé I sent.">
+                    <a href="catalog.html#internship-hub" aria-haspopup="dialog" data-stack="TypeScript, Node.js, Zod, Vitest" data-detail="Landing your dream summer role shouldn't take three GitHub repos, a status tracker in Google Sheets, and some random Instagram account's stories. Intern Universe centralizes all your resources under one roof.">
                         <img src="assets/projects/internship-hub.svg" class="gallery-art" width="360" height="200" alt="">
                         <span class="gallery-title">Intern Universe</span>
-                        <p>Find, apply to, and track internships.</p>
+                        <p>Find your dream role without needing thirty tabs.</p>
                     </a>
-                    <a href="catalog.html#portfolio" aria-haspopup="dialog" data-stack-label="Tech stack" data-stack="HTML, CSS, JavaScript, Canvas API" data-detail="The first version of the dots on this site looked like a bulge moving under the page. I wanted the cursor to push them aside instead. The difference came down to what changed on hover.">
+                    <a href="catalog.html#portfolio" aria-haspopup="dialog" data-stack="HTML, CSS, JavaScript, Canvas API" data-detail="View my work, my story, and my contact info. Look familiar?">
                         <img src="assets/projects/portfolio.svg" class="gallery-art" width="360" height="200" alt="">
                         <span class="gallery-title">ethanchai.dev</span>
-                        <p>My static site, with all my work. HTML + CSS + JS.</p>
+                        <p>A static site with all my work. HTML + CSS + JS.</p>
                     </a>
                 </div>
                 <div class="gallery-controls" hidden>
                     <button type="button" aria-label="Previous project">←</button>
-                    <output aria-label="Current project">1 / 3</output>
+                    <output>1 / 3</output>
                     <button type="button" aria-label="Next project">→</button>
                 </div>
                 <dialog id="preview" aria-labelledby="preview-title">
-                    <div class="catalog-dialog">
-                        <form method="dialog"><button aria-label="Close preview">✕</button></form>
+                    <div class="catalog-dialog" tabindex="-1" autofocus>
+                        <form method="dialog"><button aria-label="Close">✕</button></form>
                         <img class="gallery-art" width="360" height="200" alt="">
                         <h2 class="gallery-title" id="preview-title"></h2>
                         <p></p>
-                        <section class="catalog-stack">
-                            <h3 class="mini-heading"></h3>
-                            <ul class="catalog-tiles"></ul>
-                        </section>
-                        <a class="click">See More ↗</a>
+                        <div class="catalog-stack">
+                            <ul class="catalog-tiles" aria-label="Technologies"></ul>
+                            <a class="underline"><strong>See more</strong> ↗</a>
+                        </div>
                     </div>
                 </dialog>
                 <a href="catalog.html" class="underline"><strong>See the catalog</strong> ↗</a>
-            </section>
+            </div>
             <div class="mini mini-contact">
                 <h2 class="mini-heading">03 &nbsp;/&nbsp; Contact</h2>
                 <p class="text">

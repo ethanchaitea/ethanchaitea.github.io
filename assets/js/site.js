@@ -8,21 +8,33 @@ if (preview && typeof preview.showModal === 'function') {
             preview.querySelector('img').src = link.querySelector('img').src;
             preview.querySelector('h2').textContent = link.querySelector('.gallery-title').textContent;
             preview.querySelector('p').textContent = link.dataset.detail;
-            preview.querySelector('h3').textContent = link.dataset.stackLabel;
             const tiles = link.dataset.stack.split(', ').map(tool => {
                 const tile = document.createElement('li');
                 tile.textContent = tool;
                 return tile;
             });
             preview.querySelector('.catalog-tiles').replaceChildren(...tiles);
-            preview.querySelector('.click').href = link.href;
+            preview.querySelector('.underline').href = link.href;
             preview.showModal();
             event.preventDefault();
         });
     }
-    preview.addEventListener('click', event => {
-        if (event.target === preview) preview.close();
-    });
+    async function closePreview() {
+        if (!preview.open || preview.classList.contains('closing')) return;
+        preview.classList.add('closing');
+        const exit = preview.getAnimations().find(animation => animation.animationName === 'preview-out');
+        if (exit) await exit.finished.catch(() => {});
+        preview.close();
+        preview.classList.remove('closing');
+    }
+
+    for (const type of ['cancel', 'submit', 'click']) {
+        preview.addEventListener(type, event => {
+            if (type === 'click' && event.target !== preview) return;
+            event.preventDefault();
+            closePreview();
+        });
+    }
     window.addEventListener('pagehide', () => preview.close());
 }
 
@@ -38,10 +50,7 @@ function updateControls() {
     next.disabled = index === cards.length - 1;
 }
 function move(direction) {
-    gallery.scrollBy({
-        left: direction * step(),
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-    });
+    gallery.scrollBy(direction * step(), 0);
 }
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
