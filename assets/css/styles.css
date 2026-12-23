@@ -104,10 +104,6 @@ a { text-decoration: none; color: inherit; }
     list-style: none;
 }
 
-.footer-link {
-    color: var(--g-300);
-}
-
 .footer-cc {
     font: 10px var(--font-mono);
     color: var(--g-300);
@@ -115,6 +111,16 @@ a { text-decoration: none; color: inherit; }
 
 /* Navigation and local social icons */
 .header-navigation [aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.footer-link { display: grid; place-items: center; width: 24px; height: 24px; }
+/* Tint the local marks to match the original #999 icons on the #eee footer. */
+.footer-link img { opacity: .385; }
+.footer-link img[src*="github.svg"] { opacity: .357; }
+.footer-link:hover img, .footer-link:focus-visible img { opacity: 1; }
+
+@media (max-width: 720px) {
+    .header, .footer { padding: 20px 16px; flex-wrap: wrap; gap: 12px; }
+    .header-navigation ul { gap: 16px; }
+}
 
 /* Sitewide Content */
 .selected, .underline:hover {
