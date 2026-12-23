@@ -207,6 +207,9 @@ a { text-decoration: none; color: inherit; }
 :focus-visible { outline: 2px solid var(--b); outline-offset: 4px; }
 .mini, .catalog-entry { scroll-margin-top: 24px; }
 
+.about-page .mini-heading, .catalog-page .mini-heading, .contact-page .mini-heading,
+.home .mini > .mini-heading { font-family: var(--font-mono); }
+
 /* index.html */
 .hero {
     display: flex;
@@ -264,7 +267,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .mini-heading {
-    font: 10px var(--font-mono);
+    font: 10px var(--font-main);
     text-transform: uppercase;
     letter-spacing: 2px;
     color: var(--g-300);
