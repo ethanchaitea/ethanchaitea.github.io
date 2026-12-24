@@ -2,5 +2,5 @@
   <path fill="none" stroke="#111" stroke-width="6" d="M162 78V65q0-5 5-5h26q5 0 5 5v13"/>
   <rect x="130" y="73" width="100" height="69" rx="8" fill="#111"/>
   <path stroke="#eee" stroke-width="4" d="M130 101h100"/>
-  <rect x="174" y="95" width="12" height="15" rx="2" fill="white"/>
+  <rect x="174" y="95" width="12" height="15" rx="2" fill="#fff"/>
 </svg>
