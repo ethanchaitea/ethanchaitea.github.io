@@ -24,9 +24,3 @@ Run `python3 -m http.server 8080 --bind 127.0.0.1` from the repository root and 
 The scheduled run commits changed chart SVGs and Catalog captions to main as github-actions[bot]. The branch must allow the workflow to push. Push and manual runs refresh the published site without creating extra commits. Pull from main before starting local work to pick up the latest charts.
 
 Every run packages the four root HTML pages, CNAME and assets directly into the Pages archive. Scripts and repository metadata stay out of the deployment.
-
-## Contact ticker
-
-The Pages workflow runs `node scripts/activity/update.mjs` on pushes, daily and on manual builds. The scheduled run also saves `assets/activity.json`. Preview over HTTP so the browser can fetch the JSON. Edit `scripts/activity/travel.json` to change the trip or clear the destination to hide it.
-
-GitHub search finds the latest indexed public commit authored by ethanchaitea, ordered by committer date. Only its short hash and timestamp are saved. Search indexing may lag behind a push.
