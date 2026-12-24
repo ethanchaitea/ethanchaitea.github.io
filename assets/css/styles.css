@@ -31,7 +31,6 @@ body {
 
     /* Flex & Grid */
     display: flex;
-    flex: 1;
     flex-direction: column;
     min-height: 100dvh;
 
@@ -72,7 +71,7 @@ a {
 
 .header-logo-strong { font-family: var(--font-main); }
 
-.header-navigation ul {
+.header-navigation ul, .footer-navigation ul {
     /* Flex & Grid */
     display: flex;
     gap: 32px;
@@ -86,21 +85,14 @@ a {
     border-top: 1px solid var(--g-200);
 }
 
-.footer-navigation ul {
-    /* Flex & Grid */
-    display: flex;
-    gap: 16px;
-
-    /* Font & Color */
-    list-style: none;
-}
+.footer-navigation ul { gap: 16px; }
 
 .footer-cc {
     font: 10px var(--font-mono);
     color: var(--g-300);
 }
 
-.header-navigation [aria-current] {
+.header-navigation [aria-current], .underline:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
@@ -116,18 +108,9 @@ a {
 .footer-link img[src*="github.svg"] { opacity: .357; }
 
 /* Sitewide Content */
-.underline:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
 .heading { margin: 24px 0; }
 
-.text {
-    margin: 16px 0;
-
-    font: 12px var(--font-main);
-}
+.text { margin: 16px 0; }
 
 .click {
     /* Flex & Grid */
@@ -234,9 +217,6 @@ a {
     /* Layout */
     position: absolute;
     bottom: 32px;
-
-    /* Flex & Grid */
-    display: inline-block;
 
     /* Font & Color */
     font: 10px var(--font-mono);
@@ -489,7 +469,10 @@ body:has(dialog[open]) { overflow: hidden; }
     font-size: 16px;
 }
 
-.catalog-stack { margin-top: 20px; }
+.catalog-stack {
+    padding-bottom: 8px;
+    margin-top: 20px;
+}
 
 .catalog-tiles {
     display: flex;
@@ -509,8 +492,6 @@ body:has(dialog[open]) { overflow: hidden; }
     border: 1px solid var(--g-200);
     border-radius: 4px;
 }
-
-.catalog-stack { padding-bottom: 8px; }
 
 .mini-project p { margin: 12px 0; }
 
@@ -581,7 +562,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .mini-email {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) 48px minmax(0, 1fr);
-    gap: 0;
 }
 
 .contact-divider {
@@ -619,8 +599,6 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 .copy-control button {
-    position: relative;
-
     padding: 10px;
 
     color: var(--b);
@@ -831,13 +809,10 @@ body:has(dialog[open]) { overflow: hidden; }
     content: '•';
 }
 
-.activity[aria-hidden] { display: none; }
-
 @media (prefers-reduced-motion: no-preference) {
-    .animated .ticker-strip { display: flex; }
+    .ticker-strip { display: flex; }
 
-    .animated .activity {
-        display: flex;
+    .activity {
         flex: none;
         flex-wrap: nowrap;
 
