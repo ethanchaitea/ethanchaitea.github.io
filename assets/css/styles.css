@@ -336,12 +336,7 @@ a {
     }
 
     .gallery-controls button {
-        width: 44px;
-        height: 36px;
-
         font: 16px var(--font-main);
-
-        border-radius: 0;
     }
 
     .gallery-controls button:disabled {
@@ -361,7 +356,10 @@ dialog {
     border-radius: 0;
 }
 
-dialog::backdrop { background: var(--g-300); }
+dialog::backdrop {
+    background: color-mix(in srgb, var(--b) 35%, transparent);
+    backdrop-filter: blur(1px);
+}
 
 body:has(dialog[open]) { overflow: hidden; }
 
@@ -395,7 +393,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 .catalog-dialog p { margin: 0 0 12px; }
 
-.catalog-dialog button, .gallery-controls button {
+button:not(.click) {
     color: var(--b);
 
     appearance: none;
@@ -410,11 +408,21 @@ body:has(dialog[open]) { overflow: hidden; }
     inset: 10px 10px auto auto;
 }
 
-.catalog-dialog button, .footer-link {
+button:not(.click), .footer-link {
     width: 36px;
     height: 36px;
 
     border-radius: 18px;
+}
+
+/* Keep the gallery's wider hit area around the circular hover indicator. */
+.gallery-controls button {
+    width: 44px;
+
+    background-clip: padding-box;
+    border: solid transparent;
+    border-width: 0 4px;
+    border-radius: 22px / 18px;
 }
 
 .catalog-dialog:focus { outline: none; }
@@ -494,11 +502,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .mini-project small {
     font: 10px var(--font-main);
     color: var(--g-300);
-}
-
-.mini-project a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 @media (max-width: 720px) {
@@ -595,16 +598,7 @@ body:has(dialog[open]) { overflow: hidden; }
     font-size: 16px;
 }
 
-.copy-control button {
-    padding: 10px;
-
-    color: var(--b);
-
-    background: transparent;
-    border: none;
-
-    cursor: pointer;
-}
+.copy-control button { padding: 10px; }
 
 #copy-email svg { display: block; }
 
@@ -749,7 +743,7 @@ body:has(dialog[open]) { overflow: hidden; }
 /* Shared button and tile feedback */
 .catalog-tiles li:hover { color: var(--b); }
 
-.footer-link, .catalog-tiles li, .catalog-dialog button { --hover-background: var(--g-200); }
+button:not(.click), .footer-link, .catalog-tiles li { --hover-background: var(--g-200); }
 
 @media (prefers-reduced-motion: no-preference) {
     button:not(.click), .footer-link,
