@@ -23,9 +23,9 @@
     function layout() {
         const bounds = canvas.getBoundingClientRect();
         // Measure the actual subpage title instead of its full-width heading box.
-        const range = document.createRange();
-        range.selectNodeContents(titleElement);
-        const title = hero ? titleElement.getBoundingClientRect() : range.getBoundingClientRect();
+        const target = hero ? titleElement : document.createRange();
+        if (!hero) target.selectNodeContents(titleElement);
+        const title = target.getBoundingClientRect();
         const width = bounds.width;
         const edge = end.getBoundingClientRect();
         const height = (hero ? edge.bottom : edge.top) - bounds.top;
@@ -105,7 +105,7 @@
     document.documentElement.addEventListener('pointerleave', reset);
     window.addEventListener('blur', reset);
     window.addEventListener('scroll', () => { if (pointer.active) reset(); }, { passive: true });
-    reduced.addEventListener('change', () => { pointer.active = false; layout(); });
+    reduced.addEventListener('change', reset);
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         reset();

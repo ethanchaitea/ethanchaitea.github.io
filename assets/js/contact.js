@@ -25,7 +25,6 @@ function showActivity({ github, travel }) {
     if (!activity.childElementCount) return;
 
     ticker.hidden = false;
-    ticker.classList.add('animated');
     startTicker();
 }
 
