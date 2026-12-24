@@ -40,21 +40,23 @@ if (preview && typeof preview.showModal === 'function') {
 
 const gallery = document.querySelector('.gallery');
 const controls = document.querySelector('.gallery-controls');
-const [previous, next] = controls.querySelectorAll('button');
 const cards = gallery.children;
-const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-function updateControls() {
-    const index = Math.max(0, Math.min(cards.length - 1, Math.round(gallery.scrollLeft / step())));
-    controls.querySelector('output').textContent = (index + 1) + ' / ' + cards.length;
-    previous.disabled = index === 0;
-    next.disabled = index === cards.length - 1;
+if (cards.length > 1) {
+    const [previous, next] = controls.querySelectorAll('button');
+    const output = controls.querySelector('output');
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+
+    function updateControls() {
+        const last = cards.length - 1;
+        const index = Math.max(0, Math.min(last, Math.round(gallery.scrollLeft / step())));
+        output.textContent = (index + 1) + ' / ' + cards.length;
+        previous.disabled = index === 0;
+        next.disabled = index === last;
+    }
+
+    previous.addEventListener('click', () => gallery.scrollBy(-step(), 0));
+    next.addEventListener('click', () => gallery.scrollBy(step(), 0));
+    gallery.addEventListener('scroll', updateControls);
+    new ResizeObserver(updateControls).observe(gallery);
+    controls.hidden = false;
 }
-function move(direction) {
-    gallery.scrollBy(direction * step(), 0);
-}
-previous.addEventListener('click', () => move(-1));
-next.addEventListener('click', () => move(1));
-gallery.addEventListener('scroll', updateControls, { passive: true });
-window.addEventListener('resize', updateControls);
-controls.hidden = false;
-updateControls();

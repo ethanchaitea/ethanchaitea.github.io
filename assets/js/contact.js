@@ -1,12 +1,17 @@
 const copy = document.querySelector('#copy-email');
 const email = document.querySelector('#email');
 const feedback = document.querySelector('#copy-feedback');
-let reset;
-copy.hidden = false;
-copy.addEventListener('click', async () => {
-    clearTimeout(reset);
+let feedbackTimer;
+
+function resetFeedback() {
     copy.classList.remove('copied');
     feedback.textContent = '';
+}
+
+copy.hidden = false;
+copy.addEventListener('click', async () => {
+    clearTimeout(feedbackTimer);
+    resetFeedback();
     try {
         await navigator.clipboard.writeText(email.textContent);
         copy.classList.add('copied');
@@ -15,10 +20,7 @@ copy.addEventListener('click', async () => {
         window.getSelection().selectAllChildren(email);
         feedback.textContent = 'Copy manually.';
     }
-    reset = setTimeout(() => {
-        copy.classList.remove('copied');
-        feedback.textContent = '';
-    }, 2000);
+    feedbackTimer = setTimeout(resetFeedback, 2000);
 });
 
 const form = document.querySelector('.contact-form');

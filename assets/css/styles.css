@@ -82,7 +82,8 @@ a {
 
 .footer {
     background-color: var(--g-100);
-    border-top: 1px solid var(--g-200);
+    border: solid var(--g-200);
+    border-width: 1px 0 0;
 }
 
 .footer-navigation ul { gap: 16px; }
@@ -178,8 +179,7 @@ a {
 }
 
 .hero-tagline {
-    font: 10px var(--font-mono);
-    line-height: 2;
+    font: 10px/2 var(--font-mono);
     color: var(--g-300);
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -216,7 +216,7 @@ a {
 .scroll {
     /* Layout */
     position: absolute;
-    bottom: 32px;
+    inset: auto auto 32px;
 
     /* Font & Color */
     font: 10px var(--font-mono);
@@ -229,7 +229,8 @@ a {
 .mini {
     padding: 16px 0 32px;
 
-    border-top: 1px solid var(--g-200);
+    border: solid var(--g-200);
+    border-width: 1px 0 0;
 }
 
 .mini-heading {
@@ -242,13 +243,13 @@ a {
 /* Featured projects */
 .mini-catalog > .underline {
     display: inline-block;
-    margin-top: 16px;
+    margin: 16px 0 0;
 }
 
 .gallery {
     display: flex;
     gap: 1px;
-    margin-top: 24px;
+    margin: 24px 0 0;
 
     background: var(--g-200);
     border: 1px solid var(--g-200);
@@ -335,7 +336,7 @@ a {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-top: 12px;
+        margin: 12px 0 0;
 
         font: 10px var(--font-main);
     }
@@ -345,6 +346,8 @@ a {
         height: 36px;
 
         font: 16px var(--font-main);
+
+        border-radius: 0;
     }
 
     .gallery-controls button:disabled {
@@ -371,7 +374,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 .catalog-dialog .gallery-art {
     width: calc(100% + 48px);
-    margin-inline: -24px;
+    margin: 0 -24px;
 }
 
 .catalog-dialog .gallery-title {
@@ -384,7 +387,7 @@ body:has(dialog[open]) { overflow: hidden; }
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    column-gap: 16px;
+    gap: 0 16px;
 }
 
 .catalog-dialog .catalog-tiles { margin: 0; }
@@ -395,7 +398,7 @@ body:has(dialog[open]) { overflow: hidden; }
     white-space: nowrap;
 }
 
-.catalog-dialog p { margin-bottom: 12px; }
+.catalog-dialog p { margin: 0 0 12px; }
 
 .catalog-dialog button, .gallery-controls button {
     color: var(--b);
@@ -403,22 +406,20 @@ body:has(dialog[open]) { overflow: hidden; }
     appearance: none;
     background: transparent;
     border: 0;
-    border-radius: 0;
 
     cursor: pointer;
 }
 
 .catalog-dialog button {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    inset: 10px 10px auto auto;
 }
 
 .catalog-dialog button, .footer-link {
     width: 36px;
     height: 36px;
 
-    border-radius: 50%;
+    border-radius: 18px;
 }
 
 .catalog-dialog:focus { outline: none; }
@@ -460,25 +461,25 @@ body:has(dialog[open]) { overflow: hidden; }
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     gap: 32px;
     padding: 36px 0;
-    scroll-margin-top: 24px;
+    scroll-margin: 24px 0 0;
 }
 
 .mini-project h2 {
-    margin-bottom: 6px;
+    margin: 0 0 6px;
 
     font-size: 16px;
 }
 
 .catalog-stack {
-    padding-bottom: 8px;
-    margin-top: 20px;
+    padding: 0 0 8px;
+    margin: 20px 0 0;
 }
 
 .catalog-tiles {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 12px;
+    margin: 0 0 12px;
 
     list-style: none;
 }
@@ -524,7 +525,7 @@ body:has(dialog[open]) { overflow: hidden; }
     display: block;
     width: 100%;
     height: auto;
-    margin-top: 12px;
+    margin: 12px 0 0;
 
     border: 1px solid var(--g-200);
 }
@@ -538,7 +539,8 @@ body:has(dialog[open]) { overflow: hidden; }
 
     font: 400 10px/1.4 var(--font-main);
 
-    border-bottom: 1px solid var(--g-200);
+    border: solid var(--g-200);
+    border-width: 0 0 1px;
 }
 
 .catalog-plot figcaption span:last-child { white-space: nowrap; }
@@ -557,7 +559,7 @@ body:has(dialog[open]) { overflow: hidden; }
     line-height: 1.65;
 }
 
-.mini-email h2, .mini-elsewhere h2 { margin-bottom: 20px; }
+.mini-elsewhere h2 { margin: 0 0 20px; }
 
 .mini-email {
     display: grid;
@@ -619,8 +621,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 #copy-feedback {
     position: absolute;
-    bottom: calc(100% + 3px);
-    left: 50%;
+    inset: auto auto calc(100% + 3px) 18px;
 
     font: 10px var(--font-main);
     white-space: nowrap;
@@ -704,15 +705,16 @@ body:has(dialog[open]) { overflow: hidden; }
     /* Flex & Grid */
     width: 100%;
     padding: 4px 0;
-    margin: 0 0 16px 0;
+    margin: 0 0 16px;
 
     /* Font & Color */
     font: inherit;
     color: var(--b);
 
     /* Visual */
-    border: none;
-    border-bottom: 1px solid var(--g-300);
+    background-color: var(--w);
+    border: solid var(--g-300);
+    border-width: 0 0 1px;
 }
 
 .contact-message {
@@ -729,7 +731,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 .contact-field:focus::placeholder { color: transparent; }
 
-.send-row, .contact-status {
+.send-row {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -737,29 +739,9 @@ body:has(dialog[open]) { overflow: hidden; }
 
 #send-hint { font: 10px/1.5 var(--font-main); }
 
-.contact-status-dot {
-    /* Flex & Grid */
-    flex-shrink: 0;
-    width: 8px;
-    height: 8px;
-
-    /* Visual */
-    background-color: #22cc55;
-    border-radius: 50%;
-    box-shadow: 0 0 0 0 #22aa55;
-
-    /* Miscellaneous */
-    animation: glow 3s infinite;
-}
-
 .contact-field, .contact-form .click {
     appearance: none;
     border-radius: 0;
-}
-
-.contact-field {
-    background-color: var(--w);
-    outline: none;
 }
 
 .contact-form .click {
@@ -769,8 +751,6 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .contact-status-dot { animation: none; }
-
     .contact-field::placeholder, .click { transition: none; }
 }
 
@@ -823,24 +803,4 @@ button:not(.click):enabled:hover,
     0%, 100% { opacity: 0; }
 
     9%, 88% { opacity: 1; }
-}
-
-@keyframes glow {
-    0% {
-        box-shadow: 0 0 0 0 #22aa55;
-
-        transform: scale(0.9);
-    }
-
-    50% {
-        box-shadow: 0 0 0 4px rgba(0, 0, 0, 0);
-
-        transform: scale(1);
-    }
-
-    100% {
-        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
-
-        transform: scale(0.9);
-    }
 }
