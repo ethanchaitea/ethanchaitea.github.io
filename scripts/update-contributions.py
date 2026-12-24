@@ -46,7 +46,7 @@ def heatmap(days):
     colors = ['#eee', '#bbb', '#888', '#555', '#111']
     height = 138
     total = sum(n for d,n in days.items() if START <= d <= END)
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 {height}" width="840" height="{height}" font-family="Inter,sans-serif" font-size="11" fill="#666">',
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 {height}" width="840" height="{height}" font-family="Inter,sans-serif" font-size="11" fill="#555">',
              f'<title>{total} GitHub contributions since {START:%B %d, %Y}</title>',
              '<style>@import url("https://rsms.me/inter/inter.css");</style>',
              f'<text x="0" y="13" fill="#111">{total} contributions · {START:%b %d, %Y} – {END:%b %d, %Y}</text>',
@@ -72,39 +72,35 @@ def heatmap(days):
         color = colors[sum(n>=level for level in (1,3,6,10))]
         parts.append(f'<rect x="{x:.2f}" y="{y}" width="{pitch*.79:.2f}" height="7.5" rx=".7" fill="{color}"><title>{day} · {n}</title></rect>')
     parts.append('</svg>')
-    (CHARTS/'contributions.svg').write_text(chr(10).join(parts),encoding='utf-8')
+    (CHARTS/'contributions.svg').write_text('\n'.join(parts),encoding='utf-8')
 
 
-def plot(name, days):
+def weekly_counts(days):
     days = [(d,n) for d,n in days if d <= END]
     start = min((d for d,n in days),default=END)
     monday = start - timedelta(days=start.weekday())
     bins = [0]*((END-monday).days//7+1)
     for day,count in days:
         bins[(day-monday).days//7] += count
+    return start, bins
+
+
+def render_plot(name, days):
+    start, bins = weekly_counts(days)
     width, height = 360,82
     peak = max(bins)
-    unit = 'commits'
     desc = f'{sum(bins):,} total'
     fmt = '%b %d, %Y' if start.year != END.year else '%b %d'
     date_range = f'{start:{fmt}} → {END:{fmt}}'.replace(' 0', ' ')
-    label = f'{unit}/week · {date_range}' if peak else 'commits/week · awaiting first commit'
+    label = f'commits/week · {date_range}' if peak else 'commits/week · awaiting first commit'
     dates = f'{start:%b %d, %Y} – {END:%b %d, %Y}' if peak else 'Awaiting first commit'
-    # HTML captions inherit the site's Inter font even when SVGs load as images.
-    catalog = ROOT / 'catalog.html'
-    markup = catalog.read_text(encoding='utf-8')
-    caption = f'<figcaption id="{name}-label"><span>{label}</span><span>{desc}</span></figcaption>'
-    markup, changed = re.subn(f'<figcaption id="{name}-label">.*?</figcaption>', caption, markup)
-    if changed != 1:
-        raise ValueError(f'Missing or duplicate plot caption for {name}')
-    catalog.write_text(markup, encoding='utf-8')
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">',
-             f'<title>{unit} · {desc} · {dates}</title>']
+             f'<title>commits · {desc} · {dates}</title>']
     base = 70
     if peak:
         for y in (14,42):
-            parts.append(f'<path d="M10 {y}H350" stroke="#ddd" stroke-dasharray="1 4"/>')
-    parts.append(f'<path d="M10 {base}H350" stroke="#ddd"/>')
+            parts.append(f'<path d="M10 {y}H350" stroke="#bbb" stroke-dasharray="1 4"/>')
+    parts.append(f'<path d="M10 {base}H350" stroke="#bbb"/>')
     if peak:
         # Horizontal tangents keep the curve within each pair of weekly values.
         step = (width-20)/max(1,len(bins)-1)
@@ -116,11 +112,25 @@ def plot(name, days):
         if len(values) == 1:
             parts.append(f'<circle cx="180" cy="{values[0]:.2f}" r="2" fill="#888"/>')
         else:
-            parts.append(f'<path d="{line} V{base} H10 Z" fill="#f4f4f4"/>')
+            parts.append(f'<path d="{line} V{base} H10 Z" fill="#eee"/>')
             parts.append(f'<path d="{line}" fill="none" stroke="#888" stroke-width="1" vector-effect="non-scaling-stroke"/>')
     parts.append('</svg>')
     (CHARTS/f'{name}.svg').write_text('\n'.join(parts),encoding='utf-8')
-    print(name,sum(bins),peak)
+    print(name, sum(bins), peak)
+    return label, desc
+
+
+def update_captions(captions):
+    # HTML captions inherit the site's Inter font even when SVGs load as images.
+    catalog = ROOT / 'catalog.html'
+    markup = catalog.read_text(encoding='utf-8')
+    for name, (label, desc) in captions.items():
+        caption = f'<figcaption id="{name}-label"><span>{label}</span><span>{desc}</span></figcaption>'
+        pattern = f'<figcaption id="{re.escape(name)}-label">.*?</figcaption>'
+        markup, changed = re.subn(pattern, caption, markup)
+        if changed != 1:
+            raise ValueError(f'Missing or duplicate plot caption for {name}')
+    catalog.write_text(markup, encoding='utf-8')
 
 
 def build(offline=False, intern_repo=None):
@@ -129,13 +139,16 @@ def build(offline=False, intern_repo=None):
         if not (intern_repo / '.git').exists():
             raise ValueError(f'Not a Git working tree: {intern_repo}')
         counts = Counter(d.isoformat() for d, _ in commits(intern_repo))
-        SNAPSHOT.write_text(json.dumps(counts, indent=4, sort_keys=True) + chr(10))
+        SNAPSHOT.write_text(json.dumps(counts, indent=4, sort_keys=True) + '\n')
     else:
         counts = json.loads(SNAPSHOT.read_text())
 
-    plot('portfolio-activity', commits(ROOT))
-    plot('internship-hub-activity', [(date.fromisoformat(d), n) for d, n in counts.items()])
-    plot('launcher-activity', [])
+    projects = {
+        'portfolio-activity': commits(ROOT),
+        'internship-hub-activity': [(date.fromisoformat(d), n) for d, n in counts.items()],
+        'launcher-activity': [],
+    }
+    update_captions({name: render_plot(name, days) for name, days in projects.items()})
 
     if not offline:
         history = {}

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 82" width="360" height="82">
 <title>commits · 2 total · Dec 17, 2026 – Dec 24, 2026</title>
-<path d="M10 14H350" stroke="#ddd" stroke-dasharray="1 4"/>
-<path d="M10 42H350" stroke="#ddd" stroke-dasharray="1 4"/>
-<path d="M10 70H350" stroke="#ddd"/>
-<path d="M10 14.00 C180.00 14.00 180.00 70.00 350.00 70.00 V70 H10 Z" fill="#f4f4f4"/>
+<path d="M10 14H350" stroke="#bbb" stroke-dasharray="1 4"/>
+<path d="M10 42H350" stroke="#bbb" stroke-dasharray="1 4"/>
+<path d="M10 70H350" stroke="#bbb"/>
+<path d="M10 14.00 C180.00 14.00 180.00 70.00 350.00 70.00 V70 H10 Z" fill="#eee"/>
 <path d="M10 14.00 C180.00 14.00 180.00 70.00 350.00 70.00" fill="none" stroke="#888" stroke-width="1" vector-effect="non-scaling-stroke"/>
 </svg>
