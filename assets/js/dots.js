@@ -69,9 +69,10 @@
                 // Equal distances produce equal radial displacement.
                 const distance = Math.sqrt(d2);
                 const push = near ? maxPush * (1 - distance / radius) ** 2 : 0;
-                const angle = Math.atan2(y, x);
-                const targetX = Math.cos(angle) * push;
-                const targetY = Math.sin(angle) * push;
+                // At the exact center, keep the original rightward push.
+                const scale = distance ? push / distance : 0;
+                const targetX = distance ? x * scale : push;
+                const targetY = y * scale;
                 const ease = reduced.matches ? 1 : 1 - Math.exp(-dt / (near ? 50 : 150));
                 dot.dx += (targetX - dot.dx) * ease;
                 dot.dy += (targetY - dot.dy) * ease;
