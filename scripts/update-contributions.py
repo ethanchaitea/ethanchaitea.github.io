@@ -15,11 +15,10 @@ SNAPSHOT = ROOT / "scripts/internship-hub.json"
 
 
 def window_start(end):
-    # Include today and exclude the date exactly 18 calendar months ago.
-    year, month = divmod(end.year * 12 + end.month - 1 - 18, 12)
-    month += 1
-    day = min(end.day, monthrange(year, month)[1])
-    return date(year, month, day) + timedelta(days=1)
+    # Include today and exclude the same date last year, clamping Feb 29 to Feb 28.
+    year = end.year - 1
+    day = min(end.day, monthrange(year, end.month)[1])
+    return date(year, end.month, day) + timedelta(days=1)
 
 
 END = date.today()
@@ -43,8 +42,8 @@ def commits(repo):
 
 
 def heatmap(days):
-    colors = ['#eee', '#bbb', '#888', '#555', '#111']
-    height = 138
+    colors = ['#eee', '#CCC', '#888', '#555', '#111']
+    height = 180
     total = sum(n for d,n in days.items() if START <= d <= END)
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 {height}" width="840" height="{height}" font-family="Inter,sans-serif" font-size="11" fill="#555">',
              f'<title>{total} GitHub contributions since {START:%B %d, %Y}</title>',
@@ -55,22 +54,23 @@ def heatmap(days):
         parts.append(f'<rect x="{727+i*15}" y="3" width="12" height="12" rx="2" fill="{color}"/>')
     offset = (START.weekday()+1)%7
     weeks = ((END-START).days+offset)//7+1
-    pitch = 840/weeks
+    pitch = 840 / weeks
+    size = round(pitch - 3, 2)
     next_month = (START.replace(day=28) + timedelta(days=4)).replace(day=1)
     first_span = ((next_month - START).days + offset) // 7 * pitch
     for j in range((END-START).days+1):
         day = START + timedelta(days=j)
         week,row = divmod(j+offset,7)
-        x,y = week*pitch,47+row*9
+        x, y = week * pitch, 47 + row * pitch
         if day == START or day.day == 1:
             if (day == START and (day.month != 12 or first_span >= 30)) or (day.month == 1 and day.day == 1):
-                parts.append(f'<text x="{x:.2f}" y="38" fill="#111">{day.year}</text>')
+                parts.append(f'<text x="{min(x, 810):.2f}" y="38" fill="#111">{day.year}</text>')
 
             if x <= 818 and (day != START or first_span >= 24):
-                parts.append(f'<text x="{x:.2f}" y="126" font-size="9">{day:%b}</text>')
+                parts.append(f'<text x="{x:.2f}" y="172" font-size="10">{day:%b}</text>')
         n = days[day]
         color = colors[sum(n>=level for level in (1,3,6,10))]
-        parts.append(f'<rect x="{x:.2f}" y="{y}" width="{pitch*.79:.2f}" height="7.5" rx=".7" fill="{color}"><title>{day} · {n}</title></rect>')
+        parts.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{size}" height="{size}" rx="2" fill="{color}"><title>{day} · {n}</title></rect>')
     parts.append('</svg>')
     (CHARTS/'contributions.svg').write_text('\n'.join(parts),encoding='utf-8')
 
@@ -125,8 +125,8 @@ def update_captions(captions):
     catalog = ROOT / 'catalog.html'
     markup = catalog.read_text(encoding='utf-8')
     for name, (label, desc) in captions.items():
-        caption = f'<figcaption id="{name}-label"><span>{label}</span><span>{desc}</span></figcaption>'
-        pattern = f'<figcaption id="{re.escape(name)}-label">.*?</figcaption>'
+        caption = f'<figcaption><div>{label}</div><div>{desc}</div></figcaption>'
+        pattern = rf'<figcaption>.*?</figcaption>(?=\s*<img src="assets/charts/{re.escape(name)}\.svg")'
         markup, changed = re.subn(pattern, caption, markup)
         if changed != 1:
             raise ValueError(f'Missing or duplicate plot caption for {name}')

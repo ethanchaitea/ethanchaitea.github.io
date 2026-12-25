@@ -1,6 +1,6 @@
-const copy = document.querySelector('#copy-email');
-const email = document.querySelector('#email');
-const feedback = document.querySelector('#copy-feedback');
+const copy = document.querySelector('.copy-email');
+const email = document.querySelector('.email');
+const feedback = document.querySelector('.copy-feedback');
 let feedbackTimer;
 
 function resetFeedback() {
@@ -24,6 +24,8 @@ copy.addEventListener('click', async () => {
 });
 
 const form = document.querySelector('.contact-form');
+form.querySelector('button').ariaDescribedByElements = [form.querySelector('.send-hint')];
+
 function draftUrl(fields) {
     const subject = 'Portfolio inquiry from ' + fields.get('name').trim();
     const body = [fields.get('message'), '', fields.get('name'), fields.get('email')].join('\r\n');

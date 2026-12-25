@@ -25,11 +25,12 @@
         </header>
         <main>
             <h1 class="heading">Catalog</h1>
-            <div class="mini mini-project" id="launcher">
+            <a name="launcher"></a>
+            <div class="mini mini-project">
                 <div>
                     <img src="assets/projects/launcher.webp" class="gallery-art" width="360" height="200" alt="">
-                    <figure class="catalog-plot">
-                        <figcaption id="launcher-activity-label"><span>commits/week · awaiting first commit</span><span>0 total</span></figcaption>
+                    <figure class="catalog-chart">
+                        <figcaption><div>commits/week · awaiting first commit</div><div>0 total</div></figcaption>
                         <img src="assets/charts/launcher-activity.svg" width="360" height="82" alt="Concept, no commits yet">
                     </figure>
                 </div>
@@ -39,18 +40,19 @@
                     <p>When I sit down to play a game, I usually know what I want to open. What I liked about Razer Cortex was having one place to find it. I wanted to recreate that part without the bloat of a full suite of tools.</p>
                     <p>That got me thinking about how little of a launcher I’d actually need. My first version will start with a single icon in the Windows system tray. Click it, pick a game, and the menu gets out of the way.</p>
                     <div class="catalog-stack">
-                        <ul class="catalog-tiles" aria-label="Technologies">
+                        <ul class="catalog-tiles">
                             <li>Tauri</li>
                             <li>Rust</li>
                         </ul>
                     </div>
                 </div>
             </div>
-            <div class="mini mini-project" id="internship-hub">
+            <a name="internship-hub"></a>
+            <div class="mini mini-project">
                 <div>
                     <img src="assets/projects/internship-hub.webp" class="gallery-art" width="360" height="200" alt="">
-                    <figure class="catalog-plot">
-                        <figcaption id="internship-hub-activity-label"><span>commits/week · Dec 17 → Dec 24</span><span>2 total</span></figcaption>
+                    <figure class="catalog-chart">
+                        <figcaption><div>commits/week · Dec 17 → Dec 24</div><div>2 total</div></figcaption>
                         <img src="assets/charts/internship-hub-activity.svg" width="360" height="82" alt="Weekly commits since the first commit">
                     </figure>
                 </div>
@@ -61,7 +63,7 @@
                     <p>I started with a smaller problem. If a job board shuffles the same openings into a different order overnight, should the app treat that as an update? I made the catalog version depend on the listings themselves, so a reshuffle alone leaves it unchanged.</p>
                     <p>Next, I want to make U.S. listings searchable offline and keep deadlines, notes and application PDFs together on my computer.</p>
                     <div class="catalog-stack">
-                        <ul class="catalog-tiles" aria-label="Technologies">
+                        <ul class="catalog-tiles">
                             <li>TypeScript</li>
                             <li>Node.js</li>
                             <li>Zod</li>
@@ -70,11 +72,12 @@
                     </div>
                 </div>
             </div>
-            <div class="mini mini-project" id="portfolio">
+            <a name="portfolio"></a>
+            <div class="mini mini-project">
                 <div>
                     <img src="assets/projects/portfolio.webp" class="gallery-art" width="360" height="200" alt="">
-                    <figure class="catalog-plot">
-                        <figcaption id="portfolio-activity-label"><span>commits/week · Jun 19, 2025 → Dec 24, 2026</span><span>140 total</span></figcaption>
+                    <figure class="catalog-chart">
+                        <figcaption><div>commits/week · Jun 19, 2025 → Dec 24, 2026</div><div>140 total</div></figcaption>
                         <img src="assets/charts/portfolio-activity.svg" width="360" height="82" alt="Weekly commits since the first commit">
                     </figure>
                 </div>
@@ -84,7 +87,7 @@
                     <p>I liked the interactive dot grid on an earlier version of Ramp’s website. I wanted that same small moment of discovery here, where moving the cursor across an otherwise quiet page makes something happen.</p>
                     <p>My first pass made the dots grow and darken as they moved. It looked like a magnifying glass. I kept their size and brightness fixed, pushed them straight away from the cursor, then gave them three times as long to settle back. That’s the version you can try on the homepage.</p>
                     <div class="catalog-stack">
-                        <ul class="catalog-tiles" aria-label="Technologies">
+                        <ul class="catalog-tiles">
                             <li>HTML</li>
                             <li>CSS</li>
                             <li>JavaScript</li>
@@ -96,11 +99,11 @@
             </div>
         </main>
         <footer class="footer">
-            <nav class="footer-navigation" aria-label="Social profiles">
+            <nav class="footer-navigation">
                 <ul>
-                    <li><a href="https://github.com/ethanchaitea" class="footer-link" aria-label="GitHub" target="_blank" rel="noreferrer"><img src="assets/icons/github.svg" width="16" height="16" alt=""></a></li>
-                    <li><a href="https://linkedin.com/in/ethan-chai" class="footer-link" aria-label="LinkedIn" target="_blank" rel="noreferrer"><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""></a></li>
-                    <li><a href="https://instagram.com/ethan.chai.tea" class="footer-link" aria-label="Instagram" target="_blank" rel="noreferrer"><img src="assets/icons/instagram.svg" width="16" height="16" alt=""></a></li>
+                    <li><a href="https://github.com/ethanchaitea" class="footer-link" target="_blank" rel="noreferrer"><img src="assets/icons/github.svg" width="16" height="16" alt="GitHub"></a></li>
+                    <li><a href="https://linkedin.com/in/ethan-chai" class="footer-link" target="_blank" rel="noreferrer"><img src="assets/icons/linkedin.svg" width="16" height="16" alt="LinkedIn"></a></li>
+                    <li><a href="https://instagram.com/ethan.chai.tea" class="footer-link" target="_blank" rel="noreferrer"><img src="assets/icons/instagram.svg" width="16" height="16" alt="Instagram"></a></li>
                 </ul>
             </nav>
             <p class="footer-cc">© 2026 Ethan Chai</p>

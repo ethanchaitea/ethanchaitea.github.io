@@ -26,7 +26,7 @@
         </header>
         <main>
             <div class="hero">
-                <p class="hero-tagline">CS @ UCSD &nbsp;•&nbsp; Software Engineer &nbsp;•&nbsp; '27</p>
+                <p class="hero-tagline">CS @ UCSD &nbsp;•&nbsp; Software Engineer &nbsp;•&nbsp; '28</p>
                 <h1 class="hero-title">Ethan Chai</h1>
                 <div class="hero-cta">
                     <a href="catalog.html" class="click">See My Work</a>
@@ -50,33 +50,33 @@
                 <div class="gallery">
                     <a href="catalog.html#launcher" aria-haspopup="dialog" data-stack="Tauri, Rust" data-detail="Unifies your games from Steam, Riot, EA, and more in a lightweight launcher in the system tray. Razer Cortex's convenience, without loads of annoying ads.">
                         <img src="assets/projects/launcher.webp" class="gallery-art" width="360" height="200" alt="">
-                        <span class="gallery-title">Windows Game Launcher</span>
+                        <div class="gallery-title">Windows Game Launcher</div>
                         <p>Unifies games from every launcher, all in the tray.</p>
                     </a>
                     <a href="catalog.html#internship-hub" aria-haspopup="dialog" data-stack="TypeScript, Node.js, Zod, +1" data-detail="Landing your dream summer role shouldn't take three GitHub repos, a status tracker in Google Sheets, and some random Instagram account's stories. Intern Universe centralizes all your resources under one roof.">
                         <img src="assets/projects/internship-hub.webp" class="gallery-art" width="360" height="200" alt="">
-                        <span class="gallery-title">Intern Universe</span>
+                        <div class="gallery-title">Intern Universe</div>
                         <p>Find your dream role without needing thirty tabs.</p>
                     </a>
                     <a href="catalog.html#portfolio" aria-haspopup="dialog" data-stack="HTML, CSS, JavaScript" data-detail="View my work, my story, and my contact info. Look familiar?">
                         <img src="assets/projects/portfolio.webp" class="gallery-art" width="360" height="200" alt="">
-                        <span class="gallery-title">ethanchai.dev</span>
+                        <div class="gallery-title">ethanchai.dev</div>
                         <p>A static site with all my work. HTML + CSS + JS.</p>
                     </a>
                 </div>
                 <div class="gallery-controls" hidden>
-                    <button type="button" aria-label="Previous project">←</button>
+                    <button type="button"><span class="hidden">Previous project</span><span aria-hidden="true">←</span></button>
                     <output></output>
-                    <button type="button" aria-label="Next project">→</button>
+                    <button type="button"><span class="hidden">Next project</span><span aria-hidden="true">→</span></button>
                 </div>
-                <dialog id="preview" aria-labelledby="preview-title">
-                    <div class="catalog-dialog" tabindex="-1" autofocus>
-                        <form method="dialog"><button aria-label="Close">✕</button></form>
+                <dialog>
+                    <div class="dialog" tabindex="-1" autofocus>
+                        <form method="dialog"><button><span class="hidden">Close</span><span aria-hidden="true">✕</span></button></form>
                         <img class="gallery-art" width="360" height="200" alt="">
-                        <h2 class="gallery-title" id="preview-title"></h2>
+                        <h2 class="gallery-title"></h2>
                         <p></p>
                         <div class="catalog-stack">
-                            <ul class="catalog-tiles" aria-label="Technologies"></ul>
+                            <ul class="catalog-tiles"></ul>
                             <a class="underline"><strong>See more</strong> ↗</a>
                         </div>
                     </div>
@@ -92,11 +92,11 @@
             </div>
         </main>
         <footer class="footer">
-            <nav class="footer-navigation" aria-label="Social profiles">
+            <nav class="footer-navigation">
                 <ul>
-                    <li><a href="https://github.com/ethanchaitea" class="footer-link" aria-label="GitHub" target="_blank" rel="noreferrer"><img src="assets/icons/github.svg" width="16" height="16" alt=""></a></li>
-                    <li><a href="https://linkedin.com/in/ethan-chai" class="footer-link" aria-label="LinkedIn" target="_blank" rel="noreferrer"><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""></a></li>
-                    <li><a href="https://instagram.com/ethan.chai.tea" class="footer-link" aria-label="Instagram" target="_blank" rel="noreferrer"><img src="assets/icons/instagram.svg" width="16" height="16" alt=""></a></li>
+                    <li><a href="https://github.com/ethanchaitea" class="footer-link" target="_blank" rel="noreferrer"><img src="assets/icons/github.svg" width="16" height="16" alt="GitHub"></a></li>
+                    <li><a href="https://linkedin.com/in/ethan-chai" class="footer-link" target="_blank" rel="noreferrer"><img src="assets/icons/linkedin.svg" width="16" height="16" alt="LinkedIn"></a></li>
+                    <li><a href="https://instagram.com/ethan.chai.tea" class="footer-link" target="_blank" rel="noreferrer"><img src="assets/icons/instagram.svg" width="16" height="16" alt="Instagram"></a></li>
                 </ul>
             </nav>
             <p class="footer-cc">© 2026 Ethan Chai</p>

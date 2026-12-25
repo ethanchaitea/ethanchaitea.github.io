@@ -1,4 +1,4 @@
-const preview = document.querySelector('#preview');
+const preview = document.querySelector('dialog');
 
 // The gallery links still open the matching catalog entries without dialog support.
 if (preview && typeof preview.showModal === 'function') {
@@ -6,7 +6,9 @@ if (preview && typeof preview.showModal === 'function') {
         link.addEventListener('click', event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             preview.querySelector('img').src = link.querySelector('img').src;
-            preview.querySelector('h2').textContent = link.querySelector('.gallery-title').textContent;
+            const title = link.querySelector('.gallery-title').textContent;
+            preview.querySelector('h2').textContent = title;
+            preview.title = title;
             preview.querySelector('p').textContent = link.dataset.detail;
             const tiles = link.dataset.stack.split(', ').map(tool => {
                 const tile = document.createElement('li');
@@ -20,12 +22,12 @@ if (preview && typeof preview.showModal === 'function') {
         });
     }
     async function closePreview() {
-        if (!preview.open || preview.classList.contains('closing')) return;
-        preview.classList.add('closing');
+        if (!preview.open || preview.classList.contains('dialog-close')) return;
+        preview.classList.add('dialog-close');
         const exit = preview.getAnimations().find(animation => animation.animationName === 'preview-out');
         if (exit) await exit.finished.catch(() => {});
         preview.close();
-        preview.classList.remove('closing');
+        preview.classList.remove('dialog-close');
     }
 
     for (const type of ['cancel', 'submit', 'click']) {
